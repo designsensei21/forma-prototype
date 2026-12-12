@@ -1,0 +1,8 @@
+{
+  "headers": [
+    {
+      "source": "/ar/(.*).usdz",
+      "headers": [{ "key": "Content-Type", "value": "model/vnd.usdz+zip" }]
+    }
+  ]
+}

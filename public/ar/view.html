@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Forma · The Sunday Sofa in AR</title>
+<style>
+  body { margin: 0; font-family: -apple-system, Inter, sans-serif; background: #F8F6F0; color: #272B24; }
+  main { max-width: 480px; margin: 0 auto; padding: 28px 20px 40px; }
+  h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05; margin: 6px 0 10px; }
+  .eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #A59D8F; margin: 0; }
+  p { line-height: 1.5; margin: 0 0 16px; }
+  a.ar { display: block; position: relative; border-radius: 16px; overflow: hidden; background: #e9e3d9; text-decoration: none; }
+  a.ar img { display: block; width: 100%; }
+  .btn { display: block; text-align: center; background: #454D3C; color: #F8F6F0; border-radius: 12px; padding: 15px; font-weight: 600; text-decoration: none; margin: 14px 0 10px; }
+  .badge { position: absolute; left: 12px; bottom: 12px; background: #272B24; color: #F8F6F0; font-size: 13px; padding: 7px 12px; border-radius: 999px; }
+  .note { font-size: 13px; color: #6b6558; }
+  .warn { background: #efe6d6; border-radius: 12px; padding: 12px 14px; font-size: 14px; display: none; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Forma · The Sunday Sofa</p>
+  <h1>See it at full size in your room</h1>
+  <p id="lead">Tap the sofa to open it in AR. Point your camera at the floor, then place it where your current sofa stands.</p>
+  <div class="warn" id="warn"></div>
+  <a class="ar" id="ar" rel="ar" href="/ar/moss.usdz"><img id="thumb" src="/photos/moss/three-quarter.jpg" alt="The Sunday Sofa" /><span class="badge">Open in AR</span></a>
+  <a class="btn" id="direct" href="/ar/moss.usdz">Open in AR</a>
+  <p class="note" id="meta"></p>
+</main>
+<script>
+  var MODELS = { moss: ['moss', 'Moss'], ivory: ['ivory', 'Ivory'], oat: ['welsh', 'a light neutral'], umber: ['welsh', 'a light neutral'] };
+  var NAMES = { moss: 'Moss', ivory: 'Ivory', oat: 'Oat', umber: 'Umber' };
+  var f = new URLSearchParams(location.search).get('fabric');
+  if (!MODELS[f]) f = 'moss';
+  var m = MODELS[f], file = '/ar/' + m[0] + '.usdz';
+  document.getElementById('ar').href = file;
+  document.getElementById('direct').href = file;
+  document.getElementById('thumb').src = '/photos/' + f + '/three-quarter.jpg';
+  document.getElementById('meta').textContent = 'AR model: 98" wide' + (m[1] === NAMES[f] ? '' : ', shown in ' + m[1] + '. Your selection is ' + NAMES[f]) + '. The model downloads about 9 MB the first time.';
+  var a = document.createElement('a');
+  var quickLook = !!(a.relList && a.relList.supports && a.relList.supports('ar'));
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var warn = document.getElementById('warn');
+  if (!ios) {
+    warn.style.display = 'block';
+    warn.textContent = 'AR in this prototype uses Apple AR Quick Look, so it needs an iPhone or iPad. Android isn’t supported yet.';
+  } else if (!quickLook) {
+    warn.style.display = 'block';
+    warn.textContent = 'This browser can’t open AR. Tap Share → Open in Safari, or copy this link into Safari.';
+  }
+</script>
+</body>
+</html>
